@@ -3,7 +3,7 @@ var VIP_END = 1924991999;              // seconds, 2030-12-31 23:59:59 UTC
 var VIP_END_STR = "1924991999000";     // milliseconds as string (as APIs expect)
 var VIP_END_DATE = "2030-12-31";
 var VIP_ICON = "https://xximg1.meitudata.com/6948531747980333892.png";
-var DEBUG = false;
+var DEBUG = true;
 
 function log(msg) { if (DEBUG && typeof console !== "undefined") console.log("[Xiuxiu] " + msg); }
 

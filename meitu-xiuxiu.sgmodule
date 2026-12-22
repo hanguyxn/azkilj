@@ -9,6 +9,9 @@ DOMAIN,aaid.meitu.com,REJECT
 DOMAIN,stat.meitudata.com,REJECT
 DOMAIN,tracker.meitudata.com,REJECT
 
+[URL Rewrite]
+^https?:\/\/(ad|adui|meitu-ad|aaid|stat|tracker)\.(meitu|meitudata)\.com\/ - reject
+
 [Header Rewrite]
 ^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/(users\/show_current\.json|vip\/(prompt\/query|vip_show|new_sub_detail|sub_detail|vip_navigation)\.json|center\/(user_info|user_rights_consume|user_rights)\.json|user\/(info_by_entrance|show\.json)) header-del If-None-Match
 ^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/(users\/show_current\.json|vip\/(prompt\/query|vip_show|new_sub_detail|sub_detail|vip_navigation)\.json|center\/(user_info|user_rights_consume|user_rights)\.json|user\/(info_by_entrance|show\.json)) header-del If-Modified-Since

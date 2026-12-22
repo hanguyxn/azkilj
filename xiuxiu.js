@@ -24,7 +24,7 @@ function makeVip() {
     return {
         "vip_type": "svip",
         "vip_status": 1,
-        "in_trial": 0,
+        "in_trial": 1,
         "expiry": VIP_END,
         "expire_time": VIP_END,
         "expire_days": 9999,
@@ -59,7 +59,7 @@ function makeVipInfo() {
         "have_valid_contract": true,
         "derive_type_name": "\u666e\u901a\u4f1a\u5458",
         "derive_type": 1,
-        "in_trial_period": false,
+        "in_trial_period": true,
         "is_vip": true,
         "is_svip": true,
         "vip_type": "svip",
@@ -127,7 +127,7 @@ function applyCommonVip(data) {
     data.in_valid_time = VIP_END;
     data.invalid_time = VIP_END;
     data.have_valid_contract = true;
-    data.in_trial_period = false;
+    data.in_trial_period = true;
     return true;
 }
 

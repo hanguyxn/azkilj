@@ -3,6 +3,9 @@ var VIP_END = 1924991999;              // seconds, 2030-12-31 23:59:59 UTC
 var VIP_END_STR = "1924991999000";     // milliseconds as string (as APIs expect)
 var VIP_END_DATE = "2030-12-31";
 var VIP_ICON = "https://xximg1.meitudata.com/6948531747980333892.png";
+var DEBUG = false;
+
+function log(msg) { if (DEBUG && typeof console !== "undefined") console.log("[Xiuxiu] " + msg); }
 
 function pass() { $done({}); }
 
@@ -326,6 +329,7 @@ try {
     }
 
     if (!changed) { pass(); return; }
+    log("patched: " + host + path);
 
     // Rebuild response headers safely: body is plain JSON now, so stale framing
     // or integrity headers from the original response must be dropped.

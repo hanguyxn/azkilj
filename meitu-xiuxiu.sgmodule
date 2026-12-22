@@ -1,0 +1,8 @@
+#!name=Meitu Xiuxiu SVIP
+#!desc=Shadowrocket module for Meitu Xiuxiu (h5.xiuxiu.meitu.com & api.xiuxiu.meitu.com)
+
+[Script]
+MeituXiuxiuSVIP = type=http-response,pattern=^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/<YOUR_GITHUB_USER>/<YOUR_REPO>/main/xiuxiu.js
+
+[MITM]
+hostname = %APPEND% h5.xiuxiu.meitu.com, api.xiuxiu.meitu.com

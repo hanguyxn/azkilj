@@ -156,6 +156,26 @@ function stripAdGateRights(map) {
     });
 }
 
+function boostQuotaFields(obj, depth) {
+    if (!obj || typeof obj !== "object" || (depth || 0) > 4) return;
+    if (Array.isArray(obj)) {
+        for (var i = 0; i < obj.length; i++) boostQuotaFields(obj[i], (depth || 0) + 1);
+        return;
+    }
+    var quotaKeys = ["num_left", "left_num", "free_num", "remain_num", "free_count", "trial_num", "commodity_count", "total_num", "max_num"];
+    var usedKeys = ["used_num", "use_num", "consume_num"];
+    Object.keys(obj).forEach(function (k) {
+        var v = obj[k];
+        if (quotaKeys.indexOf(k) !== -1 && typeof v === "number") {
+            obj[k] = 9999999;
+        } else if (usedKeys.indexOf(k) !== -1 && typeof v === "number") {
+            obj[k] = 0;
+        } else if (v && typeof v === "object") {
+            boostQuotaFields(v, (depth || 0) + 1);
+        }
+    });
+}
+
 try {
     var rawBody = ($response && $response.body) || "";
     var url = ($request && $request.url) || "";
@@ -200,6 +220,7 @@ try {
     } else if (hasPath("/vip/prompt/query.json")) {
         if (isObj(data)) {
             stripAdGateRights(data.free_rights_detail);
+            boostQuotaFields(data.free_rights_detail, 0);
             if (!data.home_btn_prompt) data.home_btn_prompt = "\u7acb\u5373\u7eed\u8d39";
             data.if_transfer = 0;
             if (!data.pay_interval) data.pay_interval = 3000;
@@ -312,18 +333,14 @@ try {
     } else if (hasPath("/center/user_rights_consume.json")) {
         if (isObj(data)) {
             data.consume_result = true;
+            boostQuotaFields(data, 0);
             changed = true;
         }
     } else if (hasPath("/center/user_rights.json")) {
         if (isObj(data)) {
             if (!isObj(data.cutout)) data.cutout = {};
             data.cutout.num_left = 9999999;
-            Object.keys(data).forEach(function (k) {
-                var entry = data[k];
-                if (!isObj(entry)) return;
-                if ("num_left" in entry) entry.num_left = 9999999;
-                if ("left_num" in entry) entry.left_num = 9999999;
-            });
+            boostQuotaFields(data, 0);
             changed = true;
         }
     }

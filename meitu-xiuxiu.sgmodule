@@ -1,5 +1,13 @@
 #!name=Meitu Xiuxiu SVIP
-#!desc=Shadowrocket module for Meitu Xiuxiu (h5.xiuxiu.meitu.com & api.xiuxiu.meitu.com)
+#!desc=Shadowrocket module for Meitu Xiuxiu (SVIP + AdBlock)
+
+[Rule]
+DOMAIN-SUFFIX,ad.meitu.com,REJECT
+DOMAIN,adui.meitudata.com,REJECT
+DOMAIN,meitu-ad.meitudata.com,REJECT
+DOMAIN,aaid.meitu.com,REJECT
+DOMAIN,stat.meitudata.com,REJECT
+DOMAIN,tracker.meitudata.com,REJECT
 
 [Header Rewrite]
 ^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/(users\/show_current\.json|vip\/(prompt\/query|vip_show|new_sub_detail|sub_detail|vip_navigation)\.json|center\/(user_info|user_rights_consume|user_rights)\.json|user\/(info_by_entrance|show\.json)) header-del If-None-Match

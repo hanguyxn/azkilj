@@ -2,15 +2,36 @@
 #!desc=Shadowrocket module for Meitu Xiuxiu (SVIP + AdBlock)
 
 [Rule]
-DOMAIN-SUFFIX,ad.meitu.com,REJECT
+DOMAIN,tg.meitu.com,REJECT
+DOMAIN,tuiguang.meitu.com,REJECT
+DOMAIN,gg.meitu.com,REJECT
+DOMAIN,ad.meitu.com,REJECT
+DOMAIN,ads.meitu.com,REJECT
+DOMAIN,adx.meitu.com,REJECT
+DOMAIN,adapi.meitu.com,REJECT
+DOMAIN,ad-api.meitu.com,REJECT
+DOMAIN,mtad.meitu.com,REJECT
+DOMAIN,splash.meitu.com,REJECT
+DOMAIN,dc.meitu.com,REJECT
+DOMAIN,httpdns.meitu.com,REJECT
+DOMAIN,dns.meitu.com,REJECT
+DOMAIN,dc.meitudata.com,REJECT
+DOMAIN,stat.meitudata.com,REJECT
+DOMAIN,data.meitudata.com,REJECT
+DOMAIN,ad.meitudata.com,REJECT
+DOMAIN,adx.meitudata.com,REJECT
+DOMAIN,mtstat.meitudata.com,REJECT
+DOMAIN,log.meitudata.com,REJECT
 DOMAIN,adui.meitudata.com,REJECT
 DOMAIN,meitu-ad.meitudata.com,REJECT
 DOMAIN,aaid.meitu.com,REJECT
-DOMAIN,stat.meitudata.com,REJECT
 DOMAIN,tracker.meitudata.com,REJECT
+DOMAIN-SUFFIX,meitustat.com,REJECT
 
 [URL Rewrite]
-^https?:\/\/(ad|adui|meitu-ad|aaid|stat|tracker)\.(meitu|meitudata)\.com\/ - reject
+^https?:\/\/(tg|tuiguang|gg|ad|ads|adx|adapi|ad-api|mtad|splash|dc|httpdns|dns|aaid)\.meitu\.com\/ - reject
+^https?:\/\/(dc|stat|data|ad|adx|mtstat|log|adui|meitu-ad|tracker)\.meitudata\.com\/ - reject
+^https?:\/\/([a-z0-9-]+\.)?meitustat\.com\/ - reject
 
 [Header Rewrite]
 ^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/(users\/show_current\.json|vip\/(prompt\/query|vip_show|new_sub_detail|sub_detail|vip_navigation)\.json|center\/(user_info|user_rights_consume|user_rights)\.json|user\/(info_by_entrance|show\.json)) header-del If-None-Match

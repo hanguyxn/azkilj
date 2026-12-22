@@ -13,8 +13,6 @@ DOMAIN,ad-api.meitu.com,REJECT
 DOMAIN,mtad.meitu.com,REJECT
 DOMAIN,splash.meitu.com,REJECT
 DOMAIN,dc.meitu.com,REJECT
-DOMAIN,httpdns.meitu.com,REJECT
-DOMAIN,dns.meitu.com,REJECT
 DOMAIN,dc.meitudata.com,REJECT
 DOMAIN,stat.meitudata.com,REJECT
 DOMAIN,data.meitudata.com,REJECT
@@ -46,7 +44,7 @@ DOMAIN-SUFFIX,sigmob.cn,REJECT
 DOMAIN,unityads.unity3d.com,REJECT
 
 [URL Rewrite]
-^https?:\/\/(tg|tuiguang|gg|ad|ads|adx|adapi|ad-api|mtad|splash|dc|httpdns|dns|aaid)\.meitu\.com\/ - reject
+^https?:\/\/(tg|tuiguang|gg|ad|ads|adx|adapi|ad-api|mtad|splash|dc|aaid)\.meitu\.com\/ - reject
 ^https?:\/\/(dc|stat|data|ad|adx|mtstat|log|adui|meitu-ad|tracker)\.meitudata\.com\/ - reject
 ^https?:\/\/([a-z0-9-]+\.)?meitustat\.com\/ - reject
 

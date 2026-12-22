@@ -277,6 +277,16 @@ try {
             ensureVipInfo(data, makeVipInfo);
             data.account_type = 1;
             if (!data.account_id) data.account_id = "6666666666";
+            if (Array.isArray(data.rights_info)) {
+                for (var r = 0; r < data.rights_info.length; r++) {
+                    var rightItem = data.rights_info[r];
+                    if (isObj(rightItem)) {
+                        rightItem.commodity_count = 9999999;
+                        if (rightItem.show_tips) rightItem.show_tips = "\u5269\u4f59 9999999 \u6b21";
+                        if (rightItem.link_words) rightItem.link_words = "9999999 \u6b21";
+                    }
+                }
+            }
             addRight(data, {
                 "show_tips": "\u5269\u4f59 9999999 \u6b21",
                 "commodity_unit": "2",
@@ -305,6 +315,12 @@ try {
         if (isObj(data)) {
             if (!isObj(data.cutout)) data.cutout = {};
             data.cutout.num_left = 9999999;
+            Object.keys(data).forEach(function (k) {
+                var entry = data[k];
+                if (!isObj(entry)) return;
+                if ("num_left" in entry) entry.num_left = 9999999;
+                if ("left_num" in entry) entry.left_num = 9999999;
+            });
             changed = true;
         }
     }
